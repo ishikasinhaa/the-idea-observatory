@@ -60,6 +60,10 @@ app.use((err, req, res, _next) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`[The Idea Observatory API] Listening at http://localhost:${PORT}`);
-});
+export default app;
+
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`[The Idea Observatory API] Listening at http://localhost:${PORT}`);
+  });
+}
