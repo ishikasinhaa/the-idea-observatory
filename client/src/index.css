@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-void: #050608;
+  --color-surface: #0B1117;
+  --color-petrol: #132B3B;
+  --color-steel: #3D6E8A;
+  --color-chrome: #7BC8EB;
+  --color-ice: #B8EBFA;
+  --color-silver: #EAF6FC;
+  --color-muted: #7C92A1;
+  --color-line: rgba(184, 235, 250, 0.13);
+}
+
+/* Pure Near-Black Void with Restrained Petrol-Blue Studio Atmosphere */
+body {
+  background-color: var(--color-void);
+  background-image:
+    radial-gradient(ellipse 68% 50% at 76% 12%, rgba(25, 62, 86, 0.34) 0%, transparent 65%),
+    radial-gradient(ellipse 46% 38% at 15% 24%, rgba(19, 43, 59, 0.24) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 42% at 50% 96%, rgba(11, 22, 30, 0.72) 0%, transparent 72%);
+  background-attachment: fixed;
+  color: var(--color-silver);
+  overflow-x: hidden;
+}
+
+/* Liquid Chrome Blue Typography — crisp readable contrast on #050608 */
+.liquid-chrome-text {
+  background-image: linear-gradient(
+    180deg,
+    #FFFFFF 0%,
+    #D6F4FF 24%,
+    #8DD4F2 48%,
+    #5BAED6 62%,
+    #C7EEFC 82%,
+    #FFFFFF 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 22px rgba(91, 174, 214, 0.28));
+}
+
+.liquid-chrome-accent {
+  background-image: linear-gradient(
+    165deg,
+    #FFFFFF 0%,
+    #C9F2FF 34%,
+    #7CC6E6 62%,
+    #E6F8FF 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle photographic film grain overlay */
+.studio-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  opacity: 0.032;
+  mix-blend-mode: overlay;
+}
+
+/* Fine technical coordinate grid */
+.bg-tech-grid {
+  background-size: 52px 52px;
+  background-image:
+    linear-gradient(to right, rgba(184, 235, 250, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(184, 235, 250, 0.038) 1px, transparent 1px);
+}
+
+/* Preserved 3D Identity Card — Polished Liquid-Chrome Blue & Dark Petrol Glass */
+.acrylic-badge-shell {
+  background: linear-gradient(
+    145deg,
+    rgba(22, 38, 50, 0.92) 0%,
+    rgba(7, 11, 15, 0.94) 52%,
+    rgba(19, 48, 66, 0.62) 100%
+  );
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(184, 235, 250, 0.28);
+  box-shadow:
+    inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1.5px 3px 0 rgba(123, 200, 235, 0.32),
+    0 36px 76px -18px rgba(0, 0, 0, 0.92),
+    0 12px 34px -14px rgba(56, 132, 173, 0.34);
+}
+
+.acrylic-backing-card {
+  background: linear-gradient(
+    145deg,
+    rgba(123, 200, 235, 0.22) 0%,
+    rgba(19, 43, 59, 0.58) 55%,
+    rgba(5, 6, 8, 0.9) 100%
+  );
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(184, 235, 250, 0.2);
+  box-shadow: 0 24px 48px -14px rgba(0, 0, 0, 0.85);
+}
+
+/* Machined Liquid-Chrome Swivel Clip Finish */
+.metallic-chrome {
+  background: linear-gradient(
+    135deg,
+    #FFFFFF 0%,
+    #7CC6E6 22%,
+    #1A3B4F 44%,
+    #D6F3FF 60%,
+    #2E5F7B 78%,
+    #EEF9FF 100%
+  );
+  box-shadow:
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 1px 0 rgba(5, 16, 24, 0.7),
+    0 6px 14px -2px rgba(0, 0, 0, 0.72);
+}
+
+/* Woven Obsidian & Steel-Chrome Lanyard */
+.lanyard-band {
+  background-color: #0B1117;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(123, 200, 235, 0.42) 0, rgba(123, 200, 235, 0.42) 2.5px, transparent 2.5px, transparent 6px),
+    repeating-linear-gradient(-45deg, rgba(234, 246, 252, 0.14) 0, rgba(234, 246, 252, 0.14) 2.5px, transparent 2.5px, transparent 6px);
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.85), 0 10px 24px -4px rgba(0, 0, 0, 0.8);
+}
+
+/* Signal Path Pulse */
+@keyframes signalFlow {
+  0% { stroke-dashoffset: 40; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.signal-path-pulse {
+  stroke-dasharray: 6 6;
+  animation: signalFlow 2.2s linear infinite;
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--color-chrome);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .signal-path-pulse {
+    animation: none !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+  body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #050608 !important;
+  }
+  .studio-grain {
+    display: none !important;
+  }
+  .resume-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+}
