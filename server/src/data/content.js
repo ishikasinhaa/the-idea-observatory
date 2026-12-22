@@ -187,7 +187,7 @@ export const portfolioData = {
       stack: ["React", "Node.js", "Express", "Supabase", "Gemini API"],
       repo: "https://github.com/sahasrab1407/railguard-ai",
       repoLabel: "github.com/sahasrab1407/railguard-ai",
-      liveUrl: null
+      liveUrl: "https://lnkd.in/d99UwBRr"
     },
     {
       slug: "saarthi",
@@ -251,9 +251,9 @@ export const portfolioData = {
         }
       ],
       stack: ["Node.js", "Express", "PostgreSQL", "REST APIs"],
-      repo: null,
-      repoLabel: null,
-      liveUrl: null
+      repo: "https://github.com/aditi2659/aicte-complaint-dashboard",
+      repoLabel: "github.com/aditi2659/aicte-complaint-dashboard",
+      liveUrl: "https://aicte-complaint-dashboard-lv83.onrender.com/"
     },
     {
       slug: "sagara",
@@ -438,9 +438,9 @@ export const portfolioData = {
         }
       ],
       stack: ["Wearable Concept", "Mobile Application", "Live Command Centre"],
-      repo: null,
-      repoLabel: null,
-      liveUrl: null
+      repo: "https://github.com/aditi2659/aicte-complaint-dashboard",
+      repoLabel: "github.com/aditi2659/aicte-complaint-dashboard",
+      liveUrl: "https://aicte-complaint-dashboard-lv83.onrender.com/"
     },
     {
       slug: "upchaar",
@@ -501,9 +501,9 @@ export const portfolioData = {
         }
       ],
       stack: ["Node.js", "Express", "Supabase PostgreSQL", "Gemini API"],
-      repo: null,
-      repoLabel: null,
-      liveUrl: null
+      repo: "https://github.com/aditi2659/aicte-complaint-dashboard",
+      repoLabel: "github.com/aditi2659/aicte-complaint-dashboard",
+      liveUrl: "https://aicte-complaint-dashboard-lv83.onrender.com/"
     }
   ],
   skillCategories: [

@@ -38,6 +38,7 @@ export default function ResumePage() {
       event: 'BuiltoShip Hackathon, 2026',
       stack: 'React, Node.js, Express, Supabase, Gemini API',
       repo: railguard.repo,
+      liveUrl: railguard.liveUrl,
       bullets: [
         'Built the full stack in a 6-hour hackathon: React frontend, Node.js/Express REST backend, and Gemini AI integration.',
         'Developed risk scoring for railway assets (tracks, signals, switches, electrical systems) with weather-aware analysis, turning inspection data into automatic work orders and crew assignments.',
@@ -51,6 +52,7 @@ export default function ResumePage() {
       event: 'Smart India Hackathon 2026',
       stack: 'Node.js, Express, PostgreSQL, REST APIs | Backend Developer, Team COGNITIAA (Problem Statement 26264)',
       repo: saarthi.repo,
+      liveUrl: saarthi.liveUrl,
       bullets: [
         'Built the backend for a centralized platform that registers, assigns, transfers, and tracks complaints across institutions and AICTE bureaus.',
         'Designed the PostgreSQL database and REST APIs for complaint registration with unique IDs, status and timeline tracking, and transfers between departments.',
@@ -285,15 +287,32 @@ export default function ResumePage() {
 
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#59627F]">
                       <span className="italic">{project.stack}</span>
-                      {project.repo && (
-                        <a
-                          href={project.repo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-[#2B5B84] hover:underline font-medium not-italic print:text-[#17254B]"
-                        >
-                          GitHub
-                        </a>
+                      {(project.liveUrl || project.repo) && (
+                        <span className="inline-flex items-center gap-1.5 not-italic">
+                          {project.liveUrl && (
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-[#2B5B84] hover:underline font-medium print:text-[#17254B]"
+                            >
+                              Live demo
+                            </a>
+                          )}
+                          {project.liveUrl && project.repo && (
+                            <span className="text-[#C5CDE0]">|</span>
+                          )}
+                          {project.repo && (
+                            <a
+                              href={project.repo}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-[#2B5B84] hover:underline font-medium print:text-[#17254B]"
+                            >
+                              GitHub
+                            </a>
+                          )}
+                        </span>
                       )}
                     </div>
 

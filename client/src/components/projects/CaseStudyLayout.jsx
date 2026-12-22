@@ -23,7 +23,7 @@ export default function CaseStudyLayout({ project, index, total, nextProject }) 
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
             <span>Back to Projects</span>
           </Link>
-          <span className="font-mono text-xs text-[#7C92A1]">{project.code} â€” {indexStr}</span>
+          <span className="font-mono text-xs text-[#7C92A1]">{project.code} — {indexStr}</span>
         </div>
 
         <header className="space-y-5 mb-10">
@@ -81,7 +81,7 @@ export default function CaseStudyLayout({ project, index, total, nextProject }) 
         <figure className="mb-14">
           <div className="relative h-[340px] sm:h-[440px] border border-[#EAF6FC]/14 overflow-hidden">
             <div className="pointer-events-none absolute top-4 left-5 z-10 font-mono text-[10px] uppercase tracking-[0.2em] text-[#7C92A1]">
-              FIG. {String(index + 1).padStart(2, '0')} â€” {project.title} 3D System View (Drag to Orbit)
+              FIG. {String(index + 1).padStart(2, '0')} — {project.title} 3D System View (Drag to Orbit)
             </div>
             <Suspense fallback={<div className="w-full h-full bg-[#0B1117]" />}>
               <ProjectScene3D type={project.visualType} />
@@ -175,7 +175,7 @@ export default function CaseStudyLayout({ project, index, total, nextProject }) 
                 <div className="flex items-center justify-between font-mono text-[11px]">
                   <span className="text-[#7BC8EB] font-semibold">LAYER {node.step}</span>
                   {i < project.architecture.length - 1 && (
-                    <span className="hidden lg:inline text-[#7C92A1]">â†’</span>
+                    <span className="hidden lg:inline text-[#7C92A1]">→</span>
                   )}
                 </div>
                 <h3 className="font-display font-bold text-base text-[#FFFFFF]">{node.layer}</h3>
@@ -187,7 +187,7 @@ export default function CaseStudyLayout({ project, index, total, nextProject }) 
 
         <nav className="pt-10 border-t border-[#EAF6FC]/14 flex flex-col sm:flex-row sm:items-center justify-between gap-4" aria-label="Case study pagination">
           <Link to="/projects" className="text-xs font-mono uppercase tracking-[0.18em] text-[#7C92A1] hover:text-[#FFFFFF] transition-colors">
-            â† All Projects
+            ← All Projects
           </Link>
           <Link
             to={`/projects/${nextProject.slug}`}

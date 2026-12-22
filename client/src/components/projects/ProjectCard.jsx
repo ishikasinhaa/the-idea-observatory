@@ -1,7 +1,7 @@
 import React, { lazy, Suspense, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ExternalLink } from 'lucide-react';
 import { GithubIcon } from '../common/BrandIcons.jsx';
 
 const ProjectScene3D = lazy(() => import('../three/ProjectScene3D.jsx'));
@@ -81,9 +81,21 @@ export default function ProjectCard({ project, index = 0 }) {
               ))}
             </div>
 
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3 min-w-0">
-                {project.repo ? (
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-3.5 min-w-0">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#7BC8EB] hover:text-[#FFFFFF] transition-colors shrink-0"
+                    aria-label={`${project.title} live website`}
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>Live</span>
+                  </a>
+                )}
+                {project.repo && (
                   <a
                     href={project.repo}
                     target="_blank"
@@ -94,7 +106,8 @@ export default function ProjectCard({ project, index = 0 }) {
                     <GithubIcon className="w-3.5 h-3.5" />
                     <span>GitHub</span>
                   </a>
-                ) : (
+                )}
+                {!project.liveUrl && !project.repo && (
                   <span className="font-mono text-[10px] text-[#7C92A1] truncate">{project.event}</span>
                 )}
               </div>

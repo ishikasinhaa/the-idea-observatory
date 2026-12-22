@@ -1,7 +1,8 @@
 import React, { lazy, Suspense, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ExternalLink } from 'lucide-react';
+import { GithubIcon } from '../components/common/BrandIcons.jsx';
 import HeroSection from '../components/home/HeroSection.jsx';
 import OrbitalBackground from '../components/common/OrbitalBackground.jsx';
 import SignalLine from '../components/common/SignalLine.jsx';
@@ -172,8 +173,34 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-[#EAF6FC]/12 flex items-center justify-between">
-                  <span className="font-mono text-[11px] text-[#7C92A1]">{project.role}</span>
+                <div className="pt-4 border-t border-[#EAF6FC]/12 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-3.5">
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#7BC8EB] hover:text-[#FFFFFF] transition-colors"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        <span>Live</span>
+                      </a>
+                    )}
+                    {project.repo && (
+                      <a
+                        href={project.repo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#8EA6B5] hover:text-[#FFFFFF] transition-colors"
+                      >
+                        <GithubIcon className="w-3.5 h-3.5" />
+                        <span>GitHub</span>
+                      </a>
+                    )}
+                    {!project.liveUrl && !project.repo && (
+                      <span className="font-mono text-[11px] text-[#7C92A1]">{project.role}</span>
+                    )}
+                  </div>
                   <Link
                     to={`/projects/${project.slug}`}
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#7BC8EB] hover:text-[#FFFFFF] transition-colors"
