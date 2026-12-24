@@ -4,10 +4,12 @@ import { GithubIcon, LinkedinIcon } from '../components/common/BrandIcons.jsx';
 import OrbitalBackground from '../components/common/OrbitalBackground.jsx';
 import ContactForm from '../components/contact/ContactForm.jsx';
 import portfolioData from '../data/portfolioData.js';
+import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 
 const ContactBeaconScene = lazy(() => import('../components/three/ContactBeaconScene.jsx'));
 
 export default function ContactPage() {
+  useDocumentTitle('Contact', 'Reach Ishika Sinha for software engineering, full-stack, and applied AI internship opportunities.');
   const { contact } = portfolioData;
 
   return (

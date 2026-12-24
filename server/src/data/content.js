@@ -6,13 +6,13 @@ export const portfolioData = {
     positioning: "Full-Stack & AI Developer | React, Node.js, Python",
     location: "Pune, India",
     coordinates: "18.5204° N, 73.8567° E",
-    statement: "I build useful software and explore the ideas between code and design.",
+    statement: "I build intelligent software, from backend systems to interactive digital experiences.",
     identifier: "FULL-STACK DEVELOPMENT / ARTIFICIAL INTELLIGENCE / CREATIVE TECHNOLOGY"
   },
   aboutMe: {
     name: "Ishika Sinha",
-    headline: "Turning Ideas Into Meaningful Solutions.",
-    subheadline: "I build useful software and explore the ideas between code and design.",
+    headline: "Building intelligent software and interactive digital experiences.",
+    subheadline: "I'm a Computer Science undergraduate focused on full-stack engineering and applied AI—building React interfaces, Node.js/Express APIs, PostgreSQL schemas, and AI-powered workflows in hackathons and collaborative teams.",
     eyebrow: "FULL-STACK DEVELOPMENT / ARTIFICIAL INTELLIGENCE / CREATIVE TECHNOLOGY",
     role: "Full-Stack & AI Developer",
     status: "Computer Science Undergraduate",
@@ -187,7 +187,23 @@ export const portfolioData = {
       stack: ["React", "Node.js", "Express", "Supabase", "Gemini API"],
       repo: "https://github.com/sahasrab1407/railguard-ai",
       repoLabel: "github.com/sahasrab1407/railguard-ai",
-      liveUrl: "https://lnkd.in/d99UwBRr"
+      liveUrl: "https://lnkd.in/d99UwBRr",
+      technicalHighlight: "Modular Express REST API (routes, controllers, services) with rate limiting, CORS, request tracing, weather-aware risk scoring, and Gemini AI explanations.",
+      implementations: [
+        { title: "Modular Backend Architecture", detail: "Separated Express server into routes, controllers, and services layers with environment-based CORS, rate limiting, request tracing, and centralized error handling." },
+        { title: "Weather-Aware Risk Scoring", detail: "Evaluates railway assets across tracks, signals, switches, and electrical systems alongside weather context to prioritize inspection urgency." },
+        { title: "Automated Work-Order Workflow", detail: "Converts risk-scored inspection records into structured work orders and crew assignments stored via Supabase." },
+        { title: "AI Explanations & Delay Simulator", detail: "Uses the Gemini API to translate technical risk flags into plain-language explanations paired with a maintenance delay impact simulator." }
+      ],
+      challenges: [
+        "Delivering a full-stack architecture (React client, modular Express API, Supabase, and Gemini integration) within a six-hour hackathon without collapsing backend logic into a single route file.",
+        "Keeping AI-generated explanations understandable for operators while keeping structured risk scoring and work-order generation deterministic on the backend."
+      ],
+      learnings: [
+        "Clean separation between routes, controllers, and services saves debugging time even under strict hackathon deadlines.",
+        "Request tracing and centralized error handling make integrating external AI and database services significantly easier to diagnose."
+      ],
+      evidenceNote: "Interactive 3D railway model above is an illustrative system visualization, not an application screenshot. Source code and live deployment are linked above."
     },
     {
       slug: "saarthi",
@@ -253,7 +269,23 @@ export const portfolioData = {
       stack: ["Node.js", "Express", "PostgreSQL", "REST APIs"],
       repo: "https://github.com/aditi2659/aicte-complaint-dashboard",
       repoLabel: "github.com/aditi2659/aicte-complaint-dashboard",
-      liveUrl: "https://aicte-complaint-dashboard-lv83.onrender.com/"
+      liveUrl: "https://aicte-complaint-dashboard-lv83.onrender.com/",
+      technicalHighlight: "PostgreSQL schema & REST APIs for complaint lifecycles, unique tracking IDs, departmental transfers, 4-role RBAC, and audit logging.",
+      implementations: [
+        { title: "Relational Database Modeling", detail: "Designed PostgreSQL tables covering complaint intake, unique IDs, chronological status timelines, and departmental transfer records." },
+        { title: "Four-Tier Role-Based Access Control", detail: "Scoped API permissions distinctly across Admin, Bureau Head, Bureau Officer, and Auditor responsibilities." },
+        { title: "Complaint Transfer Workflows", detail: "Supported structured handoffs between AICTE bureaus and departments while maintaining complete ownership history." },
+        { title: "Accountability Audit Logging", detail: "Recorded status changes, assignments, and transfer actions in audit logs so administrative decisions remain traceable." }
+      ],
+      challenges: [
+        "Modeling complaint ownership across multiple departments so transfers never broke timeline continuity or historical accountability.",
+        "Separating read, update, transfer, and oversight permissions cleanly across four distinct institutional roles."
+      ],
+      learnings: [
+        "Normalized relational schemas and explicit audit tables are critical when multiple roles mutate the same workflow entity.",
+        "Enforcing RBAC at the API boundary protects workflow integrity far more reliably than relying on frontend visibility."
+      ],
+      evidenceNote: "Interactive 3D architecture model above is an illustrative system visualization, not an application screenshot. Backend source repository and live deployment are linked above."
     },
     {
       slug: "sagara",
@@ -318,7 +350,23 @@ export const portfolioData = {
       stack: ["React", "Vite", "Tailwind CSS", "Leaflet", "GeoJSON"],
       repo: "https://github.com/Cognito00/cognitia",
       repoLabel: "github.com/Cognito00/cognitia",
-      liveUrl: null
+      liveUrl: null,
+      technicalHighlight: "React + Vite sonar dashboard with upload workflow, interactive Leaflet maps, GeoJSON/CSV visualization, and backend API integration.",
+      implementations: [
+        { title: "Sonar Upload & Results UI", detail: "Built the React and Vite dashboard workflow for submitting sonar images and displaying detection results alongside scan metadata." },
+        { title: "Geospatial Leaflet Mapping", detail: "Integrated interactive Leaflet maps to plot ocean-floor detection outputs across geographic coordinates." },
+        { title: "GeoJSON & CSV Processing", detail: "Processed structured GeoJSON and CSV sonar outputs on the frontend for visual exploration and tabular inspection." },
+        { title: "Backend API Integration", detail: "Connected React UI components to backend endpoints to retrieve detection outputs and sonar metadata." }
+      ],
+      challenges: [
+        "Presenting dense sonar detections alongside geographic coordinates without overwhelming the operator dashboard.",
+        "Aligning GeoJSON vector overlays and CSV metadata consistently inside interactive Leaflet map views."
+      ],
+      learnings: [
+        "Structuring map layers and metadata views around clear data contracts simplifies collaboration with backend and ML teammates.",
+        "Good geospatial UX depends as much on clean visual hierarchy as on accurate coordinate rendering."
+      ],
+      evidenceNote: "Interactive 3D sonar scene above is an illustrative system visualization, not an application screenshot. Repository link is available above; no public live demo URL is currently published."
     },
     {
       slug: "smart-waste-organizer",
@@ -383,7 +431,22 @@ export const portfolioData = {
       stack: ["Python", "OpenCV", "Gemini Vision API"],
       repo: "https://github.com/ishikasinhaa/smart-waste-sorter",
       repoLabel: "github.com/ishikasinhaa/smart-waste-sorter",
-      liveUrl: null
+      liveUrl: null,
+      technicalHighlight: "Python & OpenCV frame capture/preprocessing pipeline with bounding-box overlays, Gemini Vision API classification, and disposal guidance.",
+      implementations: [
+        { title: "Real-Time Frame Pipeline", detail: "Implemented continuous camera frame capture and image preprocessing in Python using OpenCV before classification." },
+        { title: "Gemini Vision API Integration", detail: "Used multimodal Gemini Vision API inference to classify waste items into recyclable, non-recyclable, and hazardous streams (no custom model training claimed)." },
+        { title: "Bounding-Box & Label Overlays", detail: "Rendered on-screen bounding regions and category labels alongside structured disposal instructions." }
+      ],
+      challenges: [
+        "Bridging continuous real-time OpenCV video frames with remote multimodal API classification latency while keeping overlays legible.",
+        "Framing prompts clearly enough so Gemini Vision returns consistent three-category disposal classifications."
+      ],
+      learnings: [
+        "Preprocessing frames and designing focused classification prompts noticeably improves consistency with vision-language APIs.",
+        "Real-time camera apps need clear separation between frame capture, inference calls, and HUD rendering."
+      ],
+      evidenceNote: "Interactive 3D waste-sorting scene above is an illustrative visualization, not an application screenshot. Repository link is available above; no public live demo URL is currently published."
     },
     {
       slug: "panicpatch",
@@ -438,9 +501,21 @@ export const portfolioData = {
         }
       ],
       stack: ["Wearable Concept", "Mobile Application", "Live Command Centre"],
-      repo: "https://github.com/aditi2659/aicte-complaint-dashboard",
-      repoLabel: "github.com/aditi2659/aicte-complaint-dashboard",
-      liveUrl: "https://aicte-complaint-dashboard-lv83.onrender.com/"
+      repo: null,
+      repoLabel: null,
+      liveUrl: null,
+      technicalHighlight: "Collaborative buildathon concept uniting a discreet wearable badge, mobile companion app, and live command centre for emergency alerts.",
+      implementations: [
+        { title: "Three-Part Platform Architecture", detail: "Structured the collaborative concept around a low-friction wearable badge trigger, companion mobile app context layer, and live command centre view." },
+        { title: "Phone-Inaccessible Scenario Design", detail: "Focused emergency workflow design on situations where unlocking or dialing a phone is unsafe or impossible." }
+      ],
+      challenges: [
+        "Designing an emergency activation flow that minimizes friction under high stress while defining how alerts transition from wearable concept to command-centre visibility."
+      ],
+      learnings: [
+        "Scoping a hardware-plus-software safety concept in a regional buildathon requires clear boundaries between core alert flow and future production hardware."
+      ],
+      evidenceNote: "Collaborative buildathon concept project — no public repository or verified live deployment URL is published. Individual code ownership is not claimed for unverified components."
     },
     {
       slug: "upchaar",
@@ -501,9 +576,22 @@ export const portfolioData = {
         }
       ],
       stack: ["Node.js", "Express", "Supabase PostgreSQL", "Gemini API"],
-      repo: "https://github.com/aditi2659/aicte-complaint-dashboard",
-      repoLabel: "github.com/aditi2659/aicte-complaint-dashboard",
-      liveUrl: "https://aicte-complaint-dashboard-lv83.onrender.com/"
+      repo: null,
+      repoLabel: null,
+      liveUrl: null,
+      technicalHighlight: "Team-built clinic platform with 4-role access (Admin, Doctor, Receptionist, Patient), live token queues, bookings, and multilingual Gemini chat.",
+      implementations: [
+        { title: "Multi-Role Clinic Workflows", detail: "Structured flows separating responsibilities across Admin, Doctor, Receptionist, and Patient access levels." },
+        { title: "Booking & Live Token Queue", detail: "Modeled clinic appointment scheduling and token-numbered queue tracking backed by Supabase PostgreSQL." },
+        { title: "Multilingual Gemini Chatbot", detail: "Integrated Gemini API support to assist clinic visitors with multilingual conversational queries." }
+      ],
+      challenges: [
+        "Coordinating appointment records, active token queue state, and role-scoped workflows inside a collaborative team project."
+      ],
+      learnings: [
+        "Defining clear role boundaries upfront simplifies both REST endpoint design and UI workflows across multi-actor healthcare apps."
+      ],
+      evidenceNote: "Team project — interactive 3D clinic scene above is an illustrative system visualization, not an application screenshot. No public repository or live demo link is currently published."
     }
   ],
   skillCategories: [
@@ -515,9 +603,9 @@ export const portfolioData = {
         "Core languages used across algorithms, full-stack web engineering, computer vision scripts, and relational database querying.",
       items: [
         { name: "Python", note: "Used for OpenCV computer vision pipelines, preprocessing, and Gemini Vision integrations.", linkedProject: "smart-waste-organizer" },
-        { name: "JavaScript", note: "Primary language across React frontends and Node.js / Express backend APIs.", linkedProject: "railguard-ai" },
+        { name: "JavaScript", note: "Primary language across React frontends and Node.js / Express backend APIs.", linkedProject: "railguard-ai", linkedProjects: ["railguard-ai", "saarthi", "sagara", "upchaar"] },
         { name: "C/C++", note: "Foundational systems programming, data structures, and algorithmic problem solving.", linkedProject: null },
-        { name: "SQL", note: "Schema design, relational modeling, and querying across PostgreSQL and Supabase.", linkedProject: "saarthi" }
+        { name: "SQL", note: "Schema design, relational modeling, and querying across PostgreSQL and Supabase.", linkedProject: "saarthi", linkedProjects: ["saarthi", "railguard-ai", "upchaar"] }
       ]
     },
     {
@@ -527,7 +615,7 @@ export const portfolioData = {
       description:
         "Component-driven interfaces, responsive design systems, and interactive map or data visualizations.",
       items: [
-        { name: "React.js", note: "Multi-page architecture, reusable UI systems, and interactive dashboards.", linkedProject: "sagara" },
+        { name: "React.js", note: "Multi-page architecture, reusable UI systems, and interactive dashboards.", linkedProject: "sagara", linkedProjects: ["railguard-ai", "sagara"] },
         { name: "Vite", note: "Fast frontend build tooling and local development server configuration.", linkedProject: "sagara" },
         { name: "Tailwind CSS", note: "Utility-first styling with structured design tokens and responsive layouts.", linkedProject: "sagara" },
         { name: "HTML5", note: "Semantic document structure and accessible page landmarks.", linkedProject: null },
@@ -544,13 +632,13 @@ export const portfolioData = {
       description:
         "Modular REST APIs, relational PostgreSQL databases, role-based access control, and accountability audit trails.",
       items: [
-        { name: "Node.js", note: "Server-side JavaScript runtime powering REST APIs and middleware pipelines.", linkedProject: "railguard-ai" },
-        { name: "Express.js", note: "Structured routing, CORS, rate limiting, request tracing, and centralized error handling.", linkedProject: "railguard-ai" },
-        { name: "REST API Design", note: "Clean resource endpoints with schema validation and predictable error responses.", linkedProject: "saarthi" },
-        { name: "PostgreSQL", note: "Relational tables for complaint lifecycles, timelines, transfers, and clinic data.", linkedProject: "saarthi" },
-        { name: "Supabase", note: "Managed PostgreSQL platform used across RailGuard AI and Upchaar.", linkedProject: "railguard-ai" },
-        { name: "Database Design", note: "Normalized schemas supporting multi-role workflows and entity tracking.", linkedProject: "saarthi" },
-        { name: "Role-Based Access Control", note: "Scoped access tiers for multi-user systems such as Saarthi and Upchaar.", linkedProject: "saarthi" },
+        { name: "Node.js", note: "Server-side JavaScript runtime powering REST APIs and middleware pipelines.", linkedProject: "railguard-ai", linkedProjects: ["railguard-ai", "saarthi", "upchaar"] },
+        { name: "Express.js", note: "Structured routing, CORS, rate limiting, request tracing, and centralized error handling.", linkedProject: "railguard-ai", linkedProjects: ["railguard-ai", "saarthi", "upchaar"] },
+        { name: "REST API Design", note: "Clean resource endpoints with schema validation and predictable error responses.", linkedProject: "saarthi", linkedProjects: ["railguard-ai", "saarthi", "upchaar"] },
+        { name: "PostgreSQL", note: "Relational tables for complaint lifecycles, timelines, transfers, and clinic data.", linkedProject: "saarthi", linkedProjects: ["saarthi", "upchaar"] },
+        { name: "Supabase", note: "Managed PostgreSQL platform used across RailGuard AI and Upchaar.", linkedProject: "railguard-ai", linkedProjects: ["railguard-ai", "upchaar"] },
+        { name: "Database Design", note: "Normalized schemas supporting multi-role workflows and entity tracking.", linkedProject: "saarthi", linkedProjects: ["saarthi", "upchaar"] },
+        { name: "Role-Based Access Control", note: "Scoped access tiers for multi-user systems such as Saarthi and Upchaar.", linkedProject: "saarthi", linkedProjects: ["saarthi", "upchaar"] },
         { name: "Audit Logging", note: "Accountability logs recording complaint transfers and status changes.", linkedProject: "saarthi" }
       ]
     },
@@ -561,9 +649,9 @@ export const portfolioData = {
       description:
         "Integrating large language models and multimodal vision APIs into practical, user-facing software workflows.",
       items: [
-        { name: "Generative AI", note: "Building explanation layers, conversational assistance, and classification flows.", linkedProject: "railguard-ai" },
-        { name: "LLMs", note: "Integrating large language models into structured backend applications.", linkedProject: "upchaar" },
-        { name: "Gemini API", note: "Used for AI explanations in RailGuard AI and multilingual chat in Upchaar.", linkedProject: "railguard-ai" },
+        { name: "Generative AI", note: "Building explanation layers, conversational assistance, and classification flows.", linkedProject: "railguard-ai", linkedProjects: ["railguard-ai", "smart-waste-organizer", "upchaar"] },
+        { name: "LLMs", note: "Integrating large language models into structured backend applications.", linkedProject: "upchaar", linkedProjects: ["railguard-ai", "upchaar"] },
+        { name: "Gemini API", note: "Used for AI explanations in RailGuard AI and multilingual chat in Upchaar.", linkedProject: "railguard-ai", linkedProjects: ["railguard-ai", "upchaar"] },
         { name: "Gemini Vision API", note: "Multimodal visual classification for waste stream identification and guidance.", linkedProject: "smart-waste-organizer" },
         { name: "Prompt Engineering", note: "Structuring model instructions for consistent classification and clear explanations.", linkedProject: "smart-waste-organizer" }
       ]

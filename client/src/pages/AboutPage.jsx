@@ -6,10 +6,12 @@ import OrbitalBackground from '../components/common/OrbitalBackground.jsx';
 import SignalLine from '../components/common/SignalLine.jsx';
 import ExperienceTimeline from '../components/about/ExperienceTimeline.jsx';
 import portfolioData from '../data/portfolioData.js';
+import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 
 const AboutPortalScene = lazy(() => import('../components/three/AboutPortalScene.jsx'));
 
 export default function AboutPage() {
+  useDocumentTitle('About & Education', 'Computer Science undergraduate at NIAT × ADYPU, Pune focused on full-stack engineering and applied AI.');
   const { aboutMe } = portfolioData;
   const { education, interests } = aboutMe;
 
@@ -63,7 +65,7 @@ export default function AboutPage() {
 
           <div className="lg:col-span-5 relative border border-[#EAF6FC]/12 bg-[#0B1117]/45">
             <div className="pointer-events-none absolute top-3 left-3.5 font-mono text-[9px] uppercase tracking-[0.2em] text-[#7C92A1] z-10">
-              FIG. 01.A â€” Scroll-Driven 3D Portal
+              FIG. 01.A — Scroll-Driven 3D Portal
             </div>
             <Suspense fallback={<div className="h-[380px]" />}>
               <AboutPortalScene progress={portalProgress} />

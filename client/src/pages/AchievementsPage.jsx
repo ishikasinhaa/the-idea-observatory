@@ -2,10 +2,12 @@ import React, { lazy, Suspense } from 'react';
 import OrbitalBackground from '../components/common/OrbitalBackground.jsx';
 import AchievementTimeline from '../components/achievements/AchievementTimeline.jsx';
 import portfolioData from '../data/portfolioData.js';
+import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 
 const AwardsScene3D = lazy(() => import('../components/three/AwardsScene3D.jsx'));
 
 export default function AchievementsPage() {
+  useDocumentTitle('Achievements & Hackathons', 'Chronological record of hackathons, buildathons, and conferences (2025–2026).');
   return (
     <div className="relative pt-28 sm:pt-36 pb-20 overflow-x-clip">
       <OrbitalBackground variant="achievements" />
@@ -21,10 +23,10 @@ export default function AchievementsPage() {
               Built Through <span className="text-[#B8EBFA]">Challenges.</span>
             </h1>
             <p className="text-base sm:text-lg text-[#7C92A1] max-w-2xl leading-relaxed">
-              A chronological record of hackathons, buildathons, and conferencesâ€”clearly distinguishing finalist, semi-finalist, selected, third best delegate, and participant milestones.
+              A chronological record of hackathons, buildathons, and conferences — clearly distinguishing finalist, semi-finalist, selected, third best delegate, and participant milestones.
             </p>
             <div className="font-mono text-xs text-[#7C92A1] pt-1">
-              <span className="text-[#EAF6FC] font-semibold">2025 â€” 2026</span> â€¢ {portfolioData.achievements.length} Recorded Milestones
+              <span className="text-[#EAF6FC] font-semibold">2025 — 2026</span> • {portfolioData.achievements.length} Recorded Milestones
             </div>
           </div>
 

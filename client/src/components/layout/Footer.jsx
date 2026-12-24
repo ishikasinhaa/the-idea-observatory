@@ -23,7 +23,7 @@ export default function Footer() {
             <span className="text-[#EAF6FC] font-semibold uppercase tracking-[0.2em]">
               The Idea Observatory
             </span>
-            <span className="hidden sm:inline text-[#7C92A1]/70">/ 18.52Â° N â€¢ 73.85Â° E</span>
+            <span className="hidden sm:inline text-[#7C92A1]/70">/ 18.52° N • 73.85° E</span>
           </div>
 
           <button
@@ -106,16 +106,16 @@ export default function Footer() {
             <h4 className="text-[10px] uppercase tracking-[0.2em] text-[#EAF6FC] font-semibold">
               Base
             </h4>
-            <p className="text-[#EAF6FC] font-medium">NIAT Ã— ADYPU</p>
+            <p className="text-[#EAF6FC] font-medium">NIAT × ADYPU</p>
             <p>B.Tech Computer Science</p>
-            <p>2025â€“2029 â€¢ Pune, India</p>
+            <p>2025–2029 • Pune, India</p>
             <p className="pt-1 text-[#7BC8EB]">{portfolioData.brand.coordinates}</p>
           </div>
         </div>
 
         <div className="pt-6 border-t border-[#EAF6FC]/12 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#7C92A1] font-mono">
-          <span>Â© {new Date().getFullYear()} Ishika Sinha â€” Cinematic Tech Observatory</span>
-          <span>React â€¢ Three.js â€¢ R3F â€¢ Framer Motion â€¢ Node.js</span>
+          <span>© {new Date().getFullYear()} Ishika Sinha — The Idea Observatory</span>
+          <span>React • Three.js • R3F • Framer Motion • Node.js</span>
         </div>
       </div>
     </footer>

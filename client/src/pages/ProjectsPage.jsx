@@ -5,6 +5,7 @@ import SignalLine from '../components/common/SignalLine.jsx';
 import ProjectFilter from '../components/projects/ProjectFilter.jsx';
 import ProjectCard from '../components/projects/ProjectCard.jsx';
 import portfolioData from '../data/portfolioData.js';
+import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 
 const FILTER_OPTIONS = [
   'All',
@@ -16,6 +17,7 @@ const FILTER_OPTIONS = [
 ];
 
 export default function ProjectsPage() {
+  useDocumentTitle('Projects', 'Full-stack, backend, geospatial, and applied AI projects with interactive 3D visualizations and technical case studies.');
   const [activeFilter, setActiveFilter] = useState('All');
 
   const filteredProjects = portfolioData.projects.filter((project) => {

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ArrowUpRight, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 
 export default function ContactForm({ emailFallback }) {
-  const [formData, setFormData] = useState({ name: '', email: '', message: '', _hp: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '', _hp: '' });
   const [fieldErrors, setFieldErrors] = useState({});
   const [status, setStatus] = useState({ state: 'idle', message: '' });
 
@@ -10,6 +10,7 @@ export default function ContactForm({ emailFallback }) {
     const errors = {};
     if (formData.name.trim().length < 2) errors.name = 'Please enter at least 2 characters.';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) errors.email = 'Please enter a valid email address.';
+    if (formData.subject.trim().length > 120) errors.subject = 'Subject must be under 120 characters.';
     if (formData.message.trim().length < 10) errors.message = 'Please write at least 10 characters.';
     setFieldErrors(errors);
     return Object.keys(errors).length === 0;
@@ -43,7 +44,7 @@ export default function ContactForm({ emailFallback }) {
           state: 'success',
           message: data.message || 'Your message was received. Thank you for reaching out.',
         });
-        setFormData({ name: '', email: '', message: '', _hp: '' });
+        setFormData({ name: '', email: '', subject: '', message: '', _hp: '' });
         setFieldErrors({});
       } else {
         setStatus({
@@ -142,6 +143,25 @@ export default function ContactForm({ emailFallback }) {
           }`}
         />
         {fieldErrors.email && <p className="text-xs font-mono text-[#7BC8EB]">{fieldErrors.email}</p>}
+      </div>
+
+      <div className="space-y-1.5">
+        <label htmlFor="contact-subject" className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#7C92A1]">
+          Subject <span className="text-[#7C92A1]/60">(optional)</span>
+        </label>
+        <input
+          id="contact-subject"
+          name="subject"
+          type="text"
+          value={formData.subject}
+          onChange={(e) => updateField('subject', e.target.value)}
+          placeholder="Internship opportunity, collaboration, or project inquiry"
+          aria-invalid={Boolean(fieldErrors.subject)}
+          className={`w-full px-4 py-3 bg-[#050608] border text-sm text-[#FFFFFF] placeholder:text-[#7C92A1]/55 focus:outline-none transition-colors ${
+            fieldErrors.subject ? 'border-[#7BC8EB]' : 'border-[#EAF6FC]/16 focus:border-[#7BC8EB]'
+          }`}
+        />
+        {fieldErrors.subject && <p className="text-xs font-mono text-[#7BC8EB]">{fieldErrors.subject}</p>}
       </div>
 
       <div className="space-y-1.5">

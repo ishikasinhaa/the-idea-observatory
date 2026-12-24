@@ -67,6 +67,18 @@ export default function ProjectCard({ project, index = 0 }) {
             </div>
 
             <p className="text-sm text-[#8EA6B5] leading-relaxed">{project.summary}</p>
+
+            <div className="pt-2 space-y-1.5 font-mono text-[10px]">
+              <div className="text-[#7C92A1]">
+                <span className="uppercase tracking-[0.16em] text-[#7BC8EB]">Role:</span>{' '}
+                <span className="text-[#EAF6FC]">{project.role}</span>
+              </div>
+              {project.technicalHighlight && (
+                <p className="font-sans text-xs text-[#8EA6B5] leading-relaxed border-l border-[#7BC8EB]/40 pl-2.5">
+                  {project.technicalHighlight}
+                </p>
+              )}
+            </div>
           </div>
 
           <div className="space-y-4 pt-4 border-t border-[#EAF6FC]/12">

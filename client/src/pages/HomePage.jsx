@@ -36,8 +36,8 @@ export default function HomePage() {
   const exploreLinks = [
     { index: '01', title: 'About & Education', desc: '3D architectural portal, academic record, and timeline.', path: '/about' },
     { index: '02', title: 'Technical Skills', desc: 'Interactive 3D constellation with central IS core node.', path: '/skills' },
-    { index: '03', title: 'Leadership', desc: 'Vice President, Media Club â€“ NIAT, Pune (2025â€“2026).', path: '/leadership' },
-    { index: '04', title: 'Achievements', desc: 'Cobalt & metallic 3D awards with 2025â€“2026 timeline.', path: '/achievements' },
+    { index: '03', title: 'Leadership', desc: 'Vice President, Media Club – NIAT, Pune (2025–2026).', path: '/leadership' },
+    { index: '04', title: 'Achievements', desc: 'Metallic 3D awards with 2025–2026 hackathon timeline.', path: '/achievements' },
     { index: '05', title: 'Certifications', desc: 'Minimal technical credential ledger (7 entries).', path: '/certifications' },
     { index: '06', title: 'Contact', desc: '3D signal beacon and validated Express contact API.', path: '/contact' },
   ];
@@ -62,11 +62,11 @@ export default function HomePage() {
           />
         </div>
         <span className="ml-5 font-mono text-[10px] tracking-[0.24em] uppercase text-[#7C92A1]">
-          FIG. 01 â€” Core Engineering Disciplines
+          FIG. 01 — Core Engineering Disciplines
         </span>
       </div>
 
-      {/* Three Professional Pillars â€” Editorial Asymmetric Columns on Deep Graphite band */}
+      {/* Three Professional Pillars — Editorial Asymmetric Columns on Deep Graphite band */}
       <section className="relative border-y border-[#EAF6FC]/12 bg-[#0B1117]/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-24">
           <SignalLine index="01" label="Core Disciplines" className="mb-14" />
@@ -133,7 +133,7 @@ export default function HomePage() {
               {/* Interactive WebGL 3D Scene */}
               <div className={`relative lg:col-span-7 h-[300px] sm:h-[380px] ${idx === 1 ? 'lg:order-2' : ''}`}>
                 <div className="pointer-events-none absolute top-3.5 left-4 z-10 font-mono text-[9px] uppercase tracking-[0.2em] text-[#7C92A1]">
-                  {project.code} // INTERACTIVE 3D â€” DRAG TO ORBIT
+                  {project.code} // INTERACTIVE 3D — DRAG TO ORBIT
                 </div>
                 <Suspense fallback={<div className="w-full h-full bg-[#050608]" />}>
                   <ProjectScene3D type={project.visualType} />
@@ -160,6 +160,15 @@ export default function HomePage() {
                   <p className="text-sm text-[#7C92A1] leading-relaxed">
                     {project.summary}
                   </p>
+
+                  {project.technicalHighlight && (
+                    <p className="text-xs text-[#8EA6B5] leading-relaxed border-l border-[#7BC8EB]/40 pl-2.5">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#7BC8EB] mr-1.5">
+                        {project.role}:
+                      </span>
+                      {project.technicalHighlight}
+                    </p>
+                  )}
 
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {project.stack.map((tech) => (

@@ -28,6 +28,12 @@ const contactSchema = z.object({
     .trim()
     .email('Please provide a valid email address.')
     .max(120, 'Email must be under 120 characters.'),
+  subject: z
+    .string()
+    .trim()
+    .max(120, 'Subject must be under 120 characters.')
+    .optional()
+    .default(''),
   message: z
     .string()
     .trim()
@@ -49,7 +55,7 @@ router.post('/', contactLimiter, (req, res) => {
       });
     }
 
-    const { name, email, message, _hp } = parseResult.data;
+    const { name, email, subject, message, _hp } = parseResult.data;
 
     // Honeypot trap: reject silently without revealing trap details
     if (_hp && _hp.trim().length > 0) {
@@ -61,6 +67,7 @@ router.post('/', contactLimiter, (req, res) => {
 
     // Log received transmission securely (no credentials/stack exposure)
     console.log(`[Signal Received] From: ${name} <${email}> (${new Date().toISOString()})`);
+    if (subject) console.log(`[Subject]: ${subject}`);
     console.log(`[Payload Length]: ${message.length} chars`);
 
     return res.status(200).json({

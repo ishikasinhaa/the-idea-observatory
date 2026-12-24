@@ -5,10 +5,12 @@ import { ArrowUpRight } from 'lucide-react';
 import OrbitalBackground from '../components/common/OrbitalBackground.jsx';
 import SignalLine from '../components/common/SignalLine.jsx';
 import portfolioData from '../data/portfolioData.js';
+import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 
 const SkillsConstellation3D = lazy(() => import('../components/three/SkillsConstellation3D.jsx'));
 
 export default function SkillsPage() {
+  useDocumentTitle('Technical Skills', 'Languages, frontend, backend, PostgreSQL/Supabase, AI/LLM, and computer vision skills linked to real projects.');
   const { skillCategories, projects } = portfolioData;
   const [activeCatId, setActiveCatId] = useState(skillCategories[0].id);
   const [activeSkillName, setActiveSkillName] = useState(skillCategories[0].items[0].name);
@@ -16,9 +18,14 @@ export default function SkillsPage() {
   const activeCategory = skillCategories.find((c) => c.id === activeCatId) || skillCategories[0];
   const activeSkill =
     activeCategory.items.find((s) => s.name === activeSkillName) || activeCategory.items[0];
-  const linkedProject = activeSkill?.linkedProject
-    ? projects.find((p) => p.slug === activeSkill.linkedProject)
-    : null;
+  const activeSkillProjectSlugs = activeSkill?.linkedProjects?.length
+    ? activeSkill.linkedProjects
+    : activeSkill?.linkedProject
+    ? [activeSkill.linkedProject]
+    : [];
+  const linkedProjects = activeSkillProjectSlugs
+    .map((slug) => projects.find((p) => p.slug === slug))
+    .filter(Boolean);
 
   const handleSelectCategory = (cat) => {
     setActiveCatId(cat.id);
@@ -133,14 +140,24 @@ export default function SkillsPage() {
                     <h3 className="font-display font-bold text-lg text-[#FFFFFF]">{activeSkill.name}</h3>
                     <p className="text-sm text-[#7C92A1] leading-relaxed">{activeSkill.note}</p>
 
-                    {linkedProject && (
-                      <Link
-                        to={`/projects/${linkedProject.slug}`}
-                        className="inline-flex items-center gap-1.5 pt-1 text-xs font-semibold text-[#7BC8EB] hover:text-[#FFFFFF] transition-colors"
-                      >
-                        <span>Applied in {linkedProject.title}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </Link>
+                    {linkedProjects.length > 0 && (
+                      <div className="pt-1 space-y-2">
+                        <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#7C92A1]">
+                          Applied In
+                        </span>
+                        <div className="flex flex-wrap gap-2">
+                          {linkedProjects.map((proj) => (
+                            <Link
+                              key={proj.slug}
+                              to={`/projects/${proj.slug}`}
+                              className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#050608] border border-[#7BC8EB]/40 text-xs font-semibold text-[#7BC8EB] hover:border-[#FFFFFF] hover:text-[#FFFFFF] transition-colors"
+                            >
+                              <span>{proj.title}</span>
+                              <ArrowUpRight className="w-3 h-3" />
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
                     )}
                   </div>
                 )}
@@ -176,16 +193,31 @@ export default function SkillsPage() {
                     {category.label}
                   </span>
                 </dt>
-                <dd className="md:col-span-8">
+                <dd className="md:col-span-8 space-y-3">
                   <ul className="flex flex-wrap gap-2">
-                    {category.items.map((item) => (
-                      <li
-                        key={item.name}
-                        className="px-3 py-1 bg-[#0B1117] border border-[#EAF6FC]/14 font-mono text-xs text-[#EAF6FC]"
-                      >
-                        {item.name}
-                      </li>
-                    ))}
+                    {category.items.map((item) => {
+                      const slugs = item.linkedProjects?.length
+                        ? item.linkedProjects
+                        : item.linkedProject
+                        ? [item.linkedProject]
+                        : [];
+                      const applied = slugs
+                        .map((s) => projects.find((p) => p.slug === s)?.title)
+                        .filter(Boolean);
+                      return (
+                        <li
+                          key={item.name}
+                          className="px-3 py-1.5 bg-[#0B1117] border border-[#EAF6FC]/14 font-mono text-xs text-[#EAF6FC]"
+                        >
+                          <span>{item.name}</span>
+                          {applied.length > 0 && (
+                            <span className="ml-2 text-[10px] text-[#7BC8EB]/85">
+                              → {applied.join(', ')}
+                            </span>
+                          )}
+                        </li>
+                      );
+                    })}
                   </ul>
                 </dd>
               </div>

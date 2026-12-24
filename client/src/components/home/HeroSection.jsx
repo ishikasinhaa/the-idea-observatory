@@ -36,14 +36,14 @@ export default function HeroSection({ scrollFactor = 0 }) {
               <span>{portfolioData.brand.identifier}</span>
             </div>
 
-            <h1 className="font-display font-bold text-4xl sm:text-6xl xl:text-[4.95rem] text-[#FFFFFF] leading-[1.01] tracking-[-0.035em]">
-              Turning Ideas Into{' '}
-              <span className="liquid-chrome-text inline-block">Meaningful</span>{' '}
-              Solutions.
+            <h1 className="font-display font-bold text-4xl sm:text-6xl xl:text-[4.55rem] text-[#FFFFFF] leading-[1.03] tracking-[-0.035em]">
+              Building{' '}
+              <span className="liquid-chrome-text inline-block">intelligent</span>{' '}
+              software and interactive digital experiences.
             </h1>
 
-            <p className="text-base sm:text-xl text-[#7C92A1] leading-relaxed max-w-xl font-sans font-normal">
-              {portfolioData.brand.statement}
+            <p className="text-base sm:text-lg text-[#7C92A1] leading-relaxed max-w-xl font-sans font-normal">
+              I&apos;m a Computer Science undergraduate interested in full-stack engineering and applied AI. I enjoy taking ideas from problem definition to working products—building everything from React interfaces and Node.js APIs to PostgreSQL schemas and AI-powered features.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-3.5">
@@ -51,16 +51,45 @@ export default function HeroSection({ scrollFactor = 0 }) {
                 to="/projects"
                 className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#EAF6FC] text-[#050608] text-sm font-semibold hover:bg-[#FFFFFF] active:scale-[0.98] transition-all shadow-[0_12px_34px_rgba(123,200,235,0.2)] group"
               >
-                <span>Explore My Work</span>
+                <span>Explore Projects</span>
                 <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </Link>
 
-              <Link
-                to="/resume"
+              <a
+                href={portfolioData.aboutMe.resumeUrl || '/Ishika_Sinha_Resume_2page.pdf'}
+                download={portfolioData.aboutMe.resumeFilename || 'Ishika_Sinha_Resume_2page.pdf'}
                 className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#0B1117]/80 border border-[#B8EBFA]/24 text-[#EAF6FC] hover:border-[#B8EBFA] hover:text-[#FFFFFF] active:scale-[0.98] text-sm font-semibold transition-all backdrop-blur-md"
               >
                 <FileText className="w-4 h-4 text-[#7BC8EB]" />
-                <span>View Resume</span>
+                <span>Download Resume</span>
+              </a>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#7C92A1]">
+              <Link to="/resume" className="hover:text-[#7BC8EB] transition-colors">
+                View Resume
+              </Link>
+              <span className="text-[#EAF6FC]/20" aria-hidden="true">/</span>
+              <a
+                href={portfolioData.contact.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#7BC8EB] transition-colors"
+              >
+                GitHub
+              </a>
+              <span className="text-[#EAF6FC]/20" aria-hidden="true">/</span>
+              <a
+                href={portfolioData.contact.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#7BC8EB] transition-colors"
+              >
+                LinkedIn
+              </a>
+              <span className="text-[#EAF6FC]/20" aria-hidden="true">/</span>
+              <Link to="/contact" className="text-[#7BC8EB] hover:text-[#FFFFFF] transition-colors">
+                Contact Me
               </Link>
             </div>
 
@@ -71,7 +100,7 @@ export default function HeroSection({ scrollFactor = 0 }) {
               </div>
               <div>
                 <span className="block text-[9px] uppercase tracking-[0.22em] text-[#7C92A1]/70">Stack</span>
-                <span className="text-[#EAF6FC] font-medium">React • Node.js • Python • 3D</span>
+                <span className="text-[#EAF6FC] font-medium">React • Node.js • Python • PostgreSQL • AI</span>
               </div>
               <div>
                 <span className="block text-[9px] uppercase tracking-[0.22em] text-[#7C92A1]/70">Academic</span>

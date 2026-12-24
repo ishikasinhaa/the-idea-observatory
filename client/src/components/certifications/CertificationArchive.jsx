@@ -68,7 +68,7 @@ export default function CertificationArchive({ certifications }) {
             </div>
 
             <div className="md:col-span-2 md:text-right font-mono text-xs text-[#EAF6FC]">
-              {cert.date || 'â€”'}
+              {cert.date || '—'}
             </div>
           </motion.article>
         ))}

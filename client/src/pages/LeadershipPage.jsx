@@ -5,8 +5,10 @@ import { Link } from 'react-router-dom';
 import OrbitalBackground from '../components/common/OrbitalBackground.jsx';
 import SignalLine from '../components/common/SignalLine.jsx';
 import portfolioData from '../data/portfolioData.js';
+import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 
 export default function LeadershipPage() {
+  useDocumentTitle('Leadership', 'Vice President, Media Club at NIAT, Pune (2025–2026).');
   const { leadership } = portfolioData;
 
   return (

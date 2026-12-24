@@ -162,7 +162,7 @@ export default function Navbar() {
               </div>
               <div className="pt-3 mt-3 border-t border-[#EAF6FC]/12 flex items-center justify-between px-3 text-[11px] text-[#7C92A1] font-mono">
                 <span>Pune, India</span>
-                <span className="text-[#EAF6FC] font-semibold">NIAT Ã— ADYPU</span>
+                <span className="text-[#EAF6FC] font-semibold">NIAT × ADYPU</span>
               </div>
             </motion.nav>
           )}

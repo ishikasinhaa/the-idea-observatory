@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, Download, ExternalLink, FileText, Printer } from 'lucide-react';
 import OrbitalBackground from '../components/common/OrbitalBackground.jsx';
 import portfolioData from '../data/portfolioData.js';
+import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 
 const RESUME_ACHIEVEMENTS = [
   { status: 'Finalist', title: 'NIAT Takeover Hackathon', date: '' },
@@ -20,6 +21,7 @@ const RESUME_LEADERSHIP_BULLETS = [
 ];
 
 export default function ResumePage() {
+  useDocumentTitle('Resume', '2-page PDF resume for Ishika Sinha — Full-Stack & AI Developer.');
   const { brand, aboutMe, projects, skillCategories, leadership, certifications, contact } = portfolioData;
   const primaryUrl = aboutMe.resumeUrl || '/Ishika_Sinha_Resume_2page.pdf';
   const primaryFilename = aboutMe.resumeFilename || 'Ishika_Sinha_Resume_2page.pdf';

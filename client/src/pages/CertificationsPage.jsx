@@ -3,8 +3,10 @@ import OrbitalBackground from '../components/common/OrbitalBackground.jsx';
 import SignalLine from '../components/common/SignalLine.jsx';
 import CertificationArchive from '../components/certifications/CertificationArchive.jsx';
 import portfolioData from '../data/portfolioData.js';
+import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 
 export default function CertificationsPage() {
+  useDocumentTitle('Certifications', 'Verified training programs in generative AI, full-stack development, Python, and cybersecurity.');
   const goldCount = portfolioData.certifications.filter((c) => c.distinction === 'Gold').length;
 
   return (
